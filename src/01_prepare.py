@@ -19,11 +19,12 @@ log = []
 
 
 def note(s):
+    """Print a preparation message and include it in the run log."""
     print(s)
     log.append(s)
 
 
-# ---------------------------------------------------------------- load
+# load data
 orders = pd.read_csv(f"{DATA}/olist_orders_dataset.csv")
 items = pd.read_csv(f"{DATA}/olist_order_items_dataset.csv")
 customers = pd.read_csv(f"{DATA}/olist_customers_dataset.csv")
@@ -37,7 +38,7 @@ note(
     f"sellers={len(sellers):,}  products={len(products):,}"
 )
 
-# ------------------------------------------------------------ 1. dates
+# 1. dates
 datecols = [
     "order_purchase_timestamp",
     "order_approved_at",
@@ -50,14 +51,14 @@ for c in datecols:
 
 note(f"order_status counts: {orders.order_status.value_counts().to_dict()}")
 
-# ------------------------------- 2. keep delivered orders with a real delivery date
+# 2. keep delivered orders with a real delivery date
 d = orders[orders.order_status == "delivered"].copy()
 note(f"delivered orders: {len(d):,}")
 miss = d.order_delivered_customer_date.isna().sum()
 d = d.dropna(subset=["order_delivered_customer_date", "order_purchase_timestamp"])
 note(f"dropped {miss} delivered orders with no delivery timestamp -> {len(d):,}")
 
-# --------------------------------------------------- 3. target variables
+# 3. target variables
 d["delivery_days"] = (
     d.order_delivered_customer_date - d.order_purchase_timestamp
 ).dt.total_seconds() / 86400
@@ -73,7 +74,8 @@ bad = (d.delivery_days <= 0).sum()
 d = d[d.delivery_days > 0]
 note(f"dropped {bad} orders with non-positive delivery time -> {len(d):,}")
 
-# --------------------------------------------- 4. order level item aggregates
+# 4. order level item aggregates
+# Keep the first seller and product as representative values for each order.
 items_g = (
     items.groupby("order_id")
     .agg(
@@ -89,7 +91,8 @@ items_g = (
 d = d.merge(items_g, on="order_id", how="inner")
 note(f"after join with order items: {len(d):,}")
 
-# ------------------------------------------------- 5. geography and category
+# 5. geography and category
+# Prefer translated category names, then the source name or an unknown label.
 d = d.merge(
     customers[["customer_id", "customer_state", "customer_city"]],
     on="customer_id",
@@ -125,7 +128,7 @@ d = d.merge(
 d["volume_cm3"] = d.length_cm * d.height_cm * d.width_cm
 d["same_state"] = (d.customer_state == d.seller_state).astype("Int64")
 
-# ------------------------------------------------------- 6. payment value
+# 6. payment value
 pay_g = (
     payments.groupby("order_id")
     .agg(
@@ -136,7 +139,8 @@ pay_g = (
 )
 d = d.merge(pay_g, on="order_id", how="left")
 
-# -------------------------------------------- 7. duplicates and remaining NaN
+# 7. duplicates and remaining NaN
+# Keep one row per order and remove rows missing fields required by the analysis.
 dups = d.order_id.duplicated().sum()
 d = d.drop_duplicates(subset="order_id")
 note(f"dropped {dups} duplicate order_id rows -> {len(d):,}")
@@ -157,7 +161,7 @@ note("missing values before final dropna:\n" + na_report.to_string())
 d = d.dropna(subset=key)
 note(f"dropped {before-len(d):,} rows with missing key fields -> {len(d):,}")
 
-# --------------------------------------------------------- 8. time columns
+# 8. time columns
 d["purchase_date"] = d.order_purchase_timestamp.dt.date
 d["purchase_month"] = d.order_purchase_timestamp.dt.to_period("M").astype(str)
 d["purchase_week"] = d.order_purchase_timestamp.dt.to_period("W").apply(
@@ -165,7 +169,7 @@ d["purchase_week"] = d.order_purchase_timestamp.dt.to_period("W").apply(
 )
 d["purchase_dow"] = d.order_purchase_timestamp.dt.day_name()
 
-# ------------------------------------------- 9. outliers: report, do not delete
+# 9. outliers: report, do not delete
 q99 = d.delivery_days.quantile(0.99)
 note(
     f"delivery_days: min={d.delivery_days.min():.2f} median={d.delivery_days.median():.2f} "
@@ -178,6 +182,7 @@ note(
 d["extreme_delivery"] = (d.delivery_days > q99).astype(int)
 
 # a trimmed copy is used only where a method is sensitive to the tail
+# Save the full cleaned data; downstream analyses decide whether to trim it.
 keep = [
     "order_id",
     "customer_state",

@@ -27,6 +27,7 @@ BLANK = prs.slide_layouts[6]
 
 
 def slide():
+    """Add a blank slide using the shared presentation background."""
     s = prs.slides.add_slide(BLANK)
     bg = s.background.fill
     bg.solid()
@@ -35,6 +36,7 @@ def slide():
 
 
 def box(s, l, t, w, h, fill=None, line=None):
+    """Add a rounded rectangle with optional fill and outline."""
     from pptx.enum.shapes import MSO_SHAPE
 
     sh = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, l, t, w, h)
@@ -54,6 +56,7 @@ def box(s, l, t, w, h, fill=None, line=None):
 
 
 def text(s, l, t, w, h, runs, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, spacing=1.0):
+    """Add formatted text paragraphs from compact run tuples."""
     tb = s.shapes.add_textbox(l, t, w, h)
     tf = tb.text_frame
     tf.word_wrap = True
@@ -83,6 +86,7 @@ def text(s, l, t, w, h, runs, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, spacin
 
 
 def header(s, kicker, title):
+    """Add the repeated section label, title and divider."""
     text(
         s,
         Inches(0.7),
@@ -102,6 +106,7 @@ def header(s, kicker, title):
 
 
 def pic(s, name, top=Inches(1.78), height=Inches(4.3)):
+    """Place a figure centered on the slide without changing its aspect ratio."""
     path = os.path.join(FIGURES, name)
     from PIL import Image
 
@@ -115,6 +120,7 @@ def pic(s, name, top=Inches(1.78), height=Inches(4.3)):
 
 
 def takeaway(s, txt, top=Inches(6.32)):
+    """Add the highlighted takeaway panel used at the bottom of slides."""
     box(s, Inches(0.7), top, Inches(11.93), Inches(0.78), fill=PANEL)
     text(
         s,
@@ -128,6 +134,7 @@ def takeaway(s, txt, top=Inches(6.32)):
 
 
 def stat_row(s, items, top, width=Inches(11.93), left=Inches(0.7)):
+    """Lay out equally sized statistic cards in one row."""
     n = len(items)
     gap = Inches(0.22)
     w = Emu(int((width - gap * (n - 1)) / n))
@@ -155,6 +162,7 @@ def stat_row(s, items, top, width=Inches(11.93), left=Inches(0.7)):
 
 
 def table(s, head, rows, left, top, widths, fs=12.5, rh=Inches(0.37)):
+    """Draw a simple text-based table using the supplied column widths."""
     x = left
     for j, hcell in enumerate(head):
         text(s, x, top, widths[j], Inches(0.3), [(hcell, fs, ACCENT, True)])
@@ -175,7 +183,7 @@ def table(s, head, rows, left, top, widths, fs=12.5, rh=Inches(0.37)):
     return y
 
 
-# =================================================================== 1 title
+# Slide 1: title and headline statistics.
 s = slide()
 box(s, Inches(0), Inches(0), Inches(0.16), H, fill=ACCENT)
 text(
@@ -227,7 +235,7 @@ stat_row(
     left=Inches(0.95),
 )
 
-# ============================================================ 2 question/data
+# Slide 2: research question and dataset.
 s = slide()
 header(
     s, "Research question", "What drives delivery time, and can lateness be predicted?"
@@ -315,7 +323,7 @@ takeaway(
     "Cleaning removed 0.03% of delivered orders. Extreme delivery times were flagged, not deleted — they are the cases the business cares about.",
 )
 
-# ================================================================== 3 roadmap
+# Slide 3: analytical roadmap.
 s = slide()
 header(s, "Method", "Five analytical blocks, one order-level table")
 blocks = [
@@ -397,7 +405,7 @@ takeaway(
     "Every block uses the same cleaned table, so results are directly comparable across methods.",
 )
 
-# =============================================================== 4 block 1 fig
+# Slide 4: delivery-time distribution.
 s = slide()
 header(s, "Block 1 · Distribution", "Delivery time is strongly right-skewed")
 pic(s, "01_distribution.png", top=Inches(1.8), height=Inches(4.25))
@@ -406,7 +414,7 @@ takeaway(
     f"Mean {R['desc']['mean']} days against a median of {R['desc']['median']} days; skewness {R['desc']['skew']}, excess kurtosis {R['desc']['kurtosis']:.0f}. The mean is pulled by a long right tail.",
 )
 
-# ============================================================= 5 block 1 point
+# Slide 5: implications of the distribution fit.
 s = slide()
 header(s, "Block 1 · Distribution", "The Normal model fails in a way that matters")
 stat_row(
@@ -462,7 +470,7 @@ takeaway(
     "A convenient assumption, tested rather than assumed, turns out to bias the answer in the direction that hurts the business.",
 )
 
-# =============================================================== 6 block 2 fig
+# Slide 6: exploratory results.
 s = slide()
 header(
     s, "Block 2 · Exploration", "Geography, not the product, separates fast from slow"
@@ -474,7 +482,7 @@ takeaway(
     f"{b[0]} averages {b[1]} days with {b[2]}% late; {w_[0]} averages {w_[1]} days with {w_[2]}% late — nearly three times slower and four times as likely to miss the promise.",
 )
 
-# =============================================================== 7 block 3 fig
+# Slide 7: same-state and cross-state comparison.
 s = slide()
 header(s, "Block 3 · Inference", "Crossing a state border costs seven days")
 pic(s, "03_tests.png", top=Inches(1.8), height=Inches(4.25))
@@ -485,7 +493,7 @@ takeaway(
     f"The Mann-Whitney U test finds a statistically significant distribution difference.",
 )
 
-# ============================================================= 8 block 3 table
+# Slide 8: hypothesis-test summary.
 s = slide()
 header(s, "Block 3 · Inference", "Three tests, conditions checked in each")
 t2, t3 = R["test2"], R["test3"]
@@ -550,7 +558,7 @@ takeaway(
     "Every test states H₀, checks its conditions, reports the p-value and a confidence interval, then concludes in business terms.",
 )
 
-# =============================================================== 9 block 4 fig
+# Slide 9: correlation and regression diagnostics.
 s = slide()
 header(s, "Block 4 · Regression", "What moves delivery time, and by how much")
 pic(s, "04_regression.png", top=Inches(1.8), height=Inches(4.25))
@@ -559,7 +567,7 @@ takeaway(
     f"The model explains {R['ols']['adj_r2']*100:.1f}% of the variation in log delivery time. Residuals are centred and roughly homoscedastic, so the log specification is appropriate.",
 )
 
-# ============================================================= 10 block 4 table
+# Slide 10: regression coefficients.
 import math
 
 s = slide()
@@ -642,7 +650,7 @@ takeaway(
     "Distance dominates. Product characteristics are significant but small; price and volume add nothing once weight is in the model.",
 )
 
-# ============================================================== 11 block 5 fig
+# Slide 11: weekly and monthly time-series results.
 s = slide()
 header(
     s, "Block 5 · Time series", "Demand tripled; delivery performance did not keep up"
@@ -654,7 +662,7 @@ takeaway(
     f"Weekly orders grew from about {ts['orders_first']} to {ts['orders_last']} between early 2017 and mid-2018. The STL trend is monotonic; the seasonal component peaks in the fourth quarter.",
 )
 
-# ============================================================ 12 black friday
+# Slide 12: Black Friday demand shock.
 bf = R["black_friday"]
 s = slide()
 header(s, "Block 5 · Time series", "A demand shock takes a month to clear")
@@ -713,7 +721,7 @@ takeaway(
     "Peak-season capacity, not average-day routing, is where this marketplace loses its delivery promise.",
 )
 
-# ============================================================== 13 block 6 fig
+# Slide 13: prediction model overview.
 s = slide()
 header(s, "Block 6 · Prediction", "Flagging a late delivery before dispatch")
 pic(s, "06_model.png", top=Inches(1.8), height=Inches(4.25))
@@ -723,7 +731,7 @@ takeaway(
     f"Trained on orders up to {m['split_date']} and tested on everything after, so no future information enters the training set. Late rate fell from {m['late_rate_train']}% to {m['late_rate_test']}% between the two periods.",
 )
 
-# ========================================================= 14 accuracy lesson
+# Slide 14: prediction metrics and threshold interpretation.
 s = slide()
 header(s, "Block 6 · Prediction", "Why accuracy is the wrong headline number")
 lr, rf = m["results"]["Logistic regression"], m["results"]["Random forest"]
@@ -809,7 +817,7 @@ takeaway(
     f"against a {m['baseline_pr_auc']:.3f} baseline.",
 )
 
-# ============================================================== 15 conclusions
+# Slide 15: conclusions and limitations.
 s = slide()
 header(s, "Conclusions", "What the five blocks add up to")
 items = [
@@ -860,7 +868,7 @@ takeaway(
     "Limitations: observational data from one marketplace, 2016-2018; no carrier, route or weather variables; the late flag depends on Olist's own estimate, which is itself a decision variable.",
 )
 
-# =========================================================== 16 reproducibility
+# Slide 16: pipeline, setup and data licence.
 s = slide()
 header(s, "Reproducibility", "How to run this analysis")
 text(
@@ -934,5 +942,6 @@ takeaway(
 )
 
 pptx_path = os.path.join(DOCS, "Olist_Delivery_Analysis.pptx")
+# Save the completed presentation to the project documentation folder.
 prs.save(pptx_path)
 print("saved ->", pptx_path)

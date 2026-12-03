@@ -15,6 +15,7 @@ HI = "#F4B860"  # highlight
 
 
 def apply():
+    """Set shared Matplotlib colors, typography and export defaults."""
     plt.rcParams.update(
         {
             "figure.facecolor": BG,
@@ -50,6 +51,7 @@ def apply():
 
 
 def finish(fig, path):
+    """Apply final axis styling, save a figure and close it."""
     for ax in fig.axes:
         for s in ("top", "right"):
             if s in ax.spines:

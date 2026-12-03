@@ -39,6 +39,7 @@ A, HI, INK, MUTED = style.ACCENT, style.HI, style.INK, style.MUTED
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIGURES = os.path.join(HERE, "output", "figures")
 DOCS = os.path.join(HERE, "output", "docs")
+# Continue the shared results object created by the analysis stage.
 with open(os.path.join(DOCS, "results.json"), "r", encoding="utf-8") as results_file:
     R = json.load(results_file)
 
@@ -47,6 +48,7 @@ df = pd.read_csv(
     parse_dates=["order_purchase_timestamp"],
 )
 df = df.sort_values("order_purchase_timestamp")
+# Log transforms reduce skew while preserving zero-valued measurements.
 df["log_weight"] = np.log1p(df.weight_g)
 df["log_volume"] = np.log1p(df.volume_cm3)
 df["log_price"] = np.log1p(df.price)
@@ -66,6 +68,7 @@ NUM = [
 CAT = ["customer_state", "seller_state"]
 y = df.is_late.values
 
+# Reserve the latest quarter for a forward-looking evaluation.
 cut = int(len(df) * 0.75)
 split_date = df.order_purchase_timestamp.iloc[cut].date()
 Xtr, Xte = df.iloc[:cut][NUM + CAT], df.iloc[cut:][NUM + CAT]
@@ -73,6 +76,7 @@ ytr, yte = y[:cut], y[cut:]
 print(f"chronological split at {split_date}: train={len(Xtr):,} test={len(Xte):,}")
 print(f"late rate  train={ytr.mean()*100:.2f}%  test={yte.mean()*100:.2f}%")
 
+# Impute and scale numeric inputs; encode states while allowing unseen values.
 num_pipe = Pipeline(
     [("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())]
 )
@@ -108,6 +112,7 @@ models = {
 }
 
 cv = TimeSeriesSplit(n_splits=3)
+# Tune each estimator on chronological folds using average precision.
 param_grids = {
     "Logistic regression": {"m__C": [0.1, 1.0, 10.0]},
     "Random forest": {
@@ -138,6 +143,7 @@ for name, pipe in models.items():
     calibrator.fit(Xtr, ytr)
     calibrated[name] = calibrator
 
+    # Estimate probabilities on held-out folds for F1 threshold selection.
     cv_probabilities = np.zeros(len(Xtr))
     cv_probabilities[:] = np.nan
     for train_index, validation_index in cv.split(Xtr):
@@ -178,6 +184,7 @@ for name, pipe in models.items():
     print(f"\n{name}: {res[name]}")
 
 best = max(res, key=lambda k: res[k]["pr_auc"])
+# Add split details and held-out metrics to the results used by the slide deck.
 R["model"] = dict(
     split_date=str(split_date),
     n_train=int(len(Xtr)),
@@ -189,7 +196,7 @@ R["model"] = dict(
     best=best,
 )
 
-# Feature importance from the tuned random forest.
+# Report random-forest feature importance as a descriptive model summary.
 rf = tuned["Random forest"]
 names = rf.named_steps["pre"].get_feature_names_out()
 imp = pd.Series(rf.named_steps["m"].feature_importances_, index=names).sort_values(
@@ -248,6 +255,7 @@ fig.suptitle(
 style.finish(fig, os.path.join(FIGURES, "06_model.png"))
 
 results_path = os.path.join(DOCS, "results.json")
+# Persist the updated results for the presentation builder.
 with open(results_path, "w", encoding="utf-8") as results_file:
     json.dump(R, results_file, indent=2, default=str)
 print("\nupdated", results_path)
