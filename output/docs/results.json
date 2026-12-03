@@ -1,336 +1,336 @@
 {
- "n_orders": 96454,
- "date_min": "2016-09-15",
- "date_max": "2018-08-29",
- "desc": {
-  "n": 96454,
-  "mean": 12.558,
-  "sd": 9.546,
-  "median": 10.218,
-  "q1": 6.766,
-  "q3": 15.72,
-  "skew": 3.834,
-  "kurtosis": 39.319,
-  "min": 0.533,
-  "max": 209.629
- },
- "p_gt30_normal": 0.0338,
- "p_gt30_empirical": 0.0472,
- "p_neg_normal": 0.0942,
- "p_gt30_lognormal": 0.0537,
- "lognorm": {
-  "shape": 0.6802,
-  "scale": 10.037
- },
- "shapiro_p": 1.0689003220166726e-64,
- "shapiro_p_log": 2.2173082304682574e-13,
- "state_best": [
-  [
-   "SP",
-   8.8,
-   5.9
-  ],
-  [
-   "PR",
-   12.0,
-   5.0
-  ],
-  [
-   "MG",
-   12.0,
-   5.6
-  ],
-  [
-   "DF",
-   13.0,
-   7.1
-  ],
-  [
-   "SC",
-   15.0,
-   9.8
-  ]
- ],
- "state_worst": [
-  [
-   "AL",
-   24.5,
-   23.9
-  ],
-  [
-   "PA",
-   23.8,
-   12.4
-  ],
-  [
-   "MA",
-   21.6,
-   19.7
-  ],
-  [
-   "SE",
-   21.5,
-   15.2
-  ],
-  [
-   "CE",
-   21.3,
-   15.3
-  ]
- ],
- "top_categories": [
-  [
-   "bed_bath_table",
-   9154,
-   13.0,
-   8.8
-  ],
-  [
-   "health_beauty",
-   8614,
-   12.1,
-   9.0
-  ],
-  [
-   "sports_leisure",
-   7494,
-   12.3,
-   7.8
-  ],
-  [
-   "computers_accessories",
-   6501,
-   13.2,
-   7.7
-  ],
-  [
-   "furniture_decor",
-   6210,
-   13.1,
-   8.6
-  ],
-  [
-   "housewares",
-   5688,
-   11.1,
-   7.0
-  ],
-  [
-   "watches_gifts",
-   5472,
-   12.8,
-   8.6
-  ],
-  [
-   "telephony",
-   4075,
-   13.0,
-   8.5
-  ]
- ],
- "late_rate": 8.11,
- "test1": {
-  "name": "Same-state vs cross-state delivery time",
-  "n_same": 34701,
-  "n_diff": 61753,
-  "mean_same": 7.95,
-  "mean_diff": 15.15,
-  "levene_p": 0.0,
-  "welch_t": -136.2,
-  "welch_p": 0.0,
-  "mw_p": 0.0,
-  "mean_difference": -7.21,
-  "ci": [
-   -7.31,
-   -7.1
-  ],
-  "cohens_d": -0.81
- },
- "test2": {
-  "name": "Late-delivery rate, same-state vs cross-state",
-  "p_same": 6.06,
-  "p_diff": 9.27,
-  "z": -17.51,
-  "p_value": 1.2473729109329483e-68,
-  "ci": [
-   -3.55,
-   -2.87
-  ]
- },
- "test3": {
-  "name": "Delivery time across the five largest categories",
-  "groups": [
-   "bed_bath_table",
-   "health_beauty",
-   "sports_leisure",
-   "computers_accessories",
-   "furniture_decor"
-  ],
-  "levene_p": 0.2031847964927948,
-  "anova_p": 1.387564731029722e-19,
-  "kruskal_p": 6.0046186781432635e-49,
-  "means": {
-   "bed_bath_table": 13.03,
-   "health_beauty": 12.09,
-   "sports_leisure": 12.25,
-   "computers_accessories": 13.19,
-   "furniture_decor": 13.13
-  }
- },
- "corr_with_target": {
-  "freight_value": 0.167,
-  "price": 0.056,
-  "weight_g": 0.081,
-  "volume_cm3": 0.073,
-  "n_items": -0.019,
-  "estimated_days": 0.384
- },
- "spearman_freight": 0.381,
- "ols": {
-  "target": "log(delivery_days)",
-  "n": 96454,
-  "r2": 0.3315,
-  "adj_r2": 0.3314,
-  "f_p": 0.0,
-  "coef": {
-   "const": [
-    1.7413,
-    0.0
-   ],
-   "freight_value": [
-    0.0016,
-    6.988271869425862e-13
-   ],
-   "log_weight": [
-    0.0248,
-    2.146584213262774e-24
-   ],
-   "log_volume": [
-    0.0028,
-    0.2145256387159875
-   ],
-   "log_price": [
-    -0.0047,
-    0.06003769323256013
-   ],
-   "n_items": [
-    -0.0518,
-    2.7559329857218797e-24
-   ],
-   "same_state": [
-    -0.4511,
-    0.0
-   ],
-   "estimated_days": [
-    0.0245,
-    0.0
-   ]
-  }
- },
- "ts": {
-  "start": "2017-01-15",
-  "end": "2018-09-02",
-  "n_weeks": 86,
-  "peak_week": "2017-11-26",
-  "peak_orders": 2915,
-  "orders_first": 256,
-  "orders_last": 1235,
-  "stl_trend_change": 6241.0
- },
- "black_friday": {
-  "week": "2017-11-26",
-  "orders_that_week": 2915,
-  "baseline_orders": 1039,
-  "days_before": 12.24,
-  "days_after": 15.86
- },
- "model": {
-  "split_date": "2018-05-05",
-  "n_train": 72340,
-  "n_test": 24114,
-  "late_rate_train": 8.72,
-  "late_rate_test": 6.31,
-  "baseline_pr_auc": 0.0631,
-  "results": {
-   "Logistic regression": {
-    "accuracy": 0.5709,
-    "precision": 0.1063,
-    "recall": 0.783,
-    "f1": 0.1871,
-    "roc_auc": 0.7085,
-    "pr_auc": 0.1188,
-    "cm": [
-     [
-      12575,
-      10018
-     ],
-     [
-      330,
-      1191
-     ]
-    ]
-   },
-   "Random forest": {
-    "accuracy": 0.8867,
-    "precision": 0.114,
-    "recall": 0.1177,
-    "f1": 0.1158,
-    "roc_auc": 0.7033,
-    "pr_auc": 0.1129,
-    "cm": [
-     [
-      21202,
-      1391
-     ],
-     [
-      1342,
-      179
-     ]
-    ]
-   }
+  "n_orders": 96454,
+  "date_min": "2016-09-15",
+  "date_max": "2018-08-29",
+  "desc": {
+    "n": 96454,
+    "mean": 12.558,
+    "sd": 9.546,
+    "median": 10.218,
+    "q1": 6.766,
+    "q3": 15.72,
+    "skew": 3.834,
+    "kurtosis": 39.319,
+    "min": 0.533,
+    "max": 209.629
   },
-  "best": "Logistic regression",
-  "top_features": [
-   [
-    "month",
-    0.2063
-   ],
-   [
-    "estimated_days",
-    0.1613
-   ],
-   [
-    "freight_value",
-    0.1104
-   ],
-   [
-    "log_volume",
-    0.0759
-   ],
-   [
-    "log_price",
-    0.0741
-   ],
-   [
-    "log_weight",
-    0.0711
-   ],
-   [
-    "customer_state_SP",
-    0.053
-   ],
-   [
-    "same_state",
-    0.0351
-   ],
-   [
-    "customer_state_RJ",
-    0.0337
-   ],
-   [
-    "n_installments",
-    0.0293
-   ]
-  ]
- }
+  "p_gt30_normal": 0.0338,
+  "p_gt30_empirical": 0.0472,
+  "p_neg_normal": 0.0942,
+  "p_gt30_lognormal": 0.0537,
+  "lognorm": {
+    "shape": 0.6802,
+    "scale": 10.037
+  },
+  "state_best": [
+    [
+      "SP",
+      8.8,
+      5.9
+    ],
+    [
+      "PR",
+      12.0,
+      5.0
+    ],
+    [
+      "MG",
+      12.0,
+      5.6
+    ],
+    [
+      "DF",
+      13.0,
+      7.1
+    ],
+    [
+      "SC",
+      15.0,
+      9.8
+    ]
+  ],
+  "state_worst": [
+    [
+      "AL",
+      24.5,
+      23.9
+    ],
+    [
+      "PA",
+      23.8,
+      12.4
+    ],
+    [
+      "MA",
+      21.6,
+      19.7
+    ],
+    [
+      "SE",
+      21.5,
+      15.2
+    ],
+    [
+      "CE",
+      21.3,
+      15.3
+    ]
+  ],
+  "top_categories": [
+    [
+      "bed_bath_table",
+      9154,
+      13.0,
+      8.8
+    ],
+    [
+      "health_beauty",
+      8614,
+      12.1,
+      9.0
+    ],
+    [
+      "sports_leisure",
+      7494,
+      12.3,
+      7.8
+    ],
+    [
+      "computers_accessories",
+      6501,
+      13.2,
+      7.7
+    ],
+    [
+      "furniture_decor",
+      6210,
+      13.1,
+      8.6
+    ],
+    [
+      "housewares",
+      5688,
+      11.1,
+      7.0
+    ],
+    [
+      "watches_gifts",
+      5472,
+      12.8,
+      8.6
+    ],
+    [
+      "telephony",
+      4075,
+      13.0,
+      8.5
+    ]
+  ],
+  "late_rate": 8.11,
+  "test1": {
+    "name": "Same-state vs cross-state delivery time (Mann-Whitney U)",
+    "n_same": 34701,
+    "n_diff": 61753,
+    "mean_same": 7.95,
+    "mean_diff": 15.15,
+    "shapiro_p_same": 7.200726721818639e-63,
+    "shapiro_p_diff": 3.465434902977172e-65,
+    "mw_p": 0.0,
+    "mean_difference": -7.21
+  },
+  "test2": {
+    "name": "Late-delivery rate, same-state vs cross-state",
+    "p_same": 6.06,
+    "p_diff": 9.27,
+    "chi2": 306.1,
+    "dof": 1,
+    "p_value": 1.5476781707467226e-68
+  },
+  "test3": {
+    "name": "Delivery time across the five largest categories (Kruskal-Wallis)",
+    "groups": [
+      "bed_bath_table",
+      "health_beauty",
+      "sports_leisure",
+      "computers_accessories",
+      "furniture_decor"
+    ],
+    "kruskal_p": 6.0046186781432635e-49,
+    "means": {
+      "bed_bath_table": 13.03,
+      "health_beauty": 12.09,
+      "sports_leisure": 12.25,
+      "computers_accessories": 13.19,
+      "furniture_decor": 13.13
+    }
+  },
+  "corr_with_target": {
+    "freight_value": 0.381,
+    "price": 0.102,
+    "weight_g": 0.094,
+    "volume_cm3": 0.075,
+    "n_items": -0.025,
+    "estimated_days": 0.522
+  },
+  "spearman_freight": 0.381,
+  "ols": {
+    "target": "log(delivery_days)",
+    "n": 96454,
+    "r2": 0.3315,
+    "adj_r2": 0.3314,
+    "f_p": 0.0,
+    "coef": {
+      "const": [
+        1.7413,
+        0.0
+      ],
+      "freight_value": [
+        0.0016,
+        6.988271869420677e-13
+      ],
+      "log_weight": [
+        0.0248,
+        2.1465842132655764e-24
+      ],
+      "log_volume": [
+        0.0028,
+        0.21452563871598163
+      ],
+      "log_price": [
+        -0.0047,
+        0.060037693232581
+      ],
+      "n_items": [
+        -0.0518,
+        2.7559329857221967e-24
+      ],
+      "same_state": [
+        -0.4511,
+        0.0
+      ],
+      "estimated_days": [
+        0.0245,
+        0.0
+      ]
+    }
+  },
+  "ts": {
+    "start": "2017-01-15",
+    "end": "2018-09-02",
+    "n_weeks": 86,
+    "peak_week": "2017-11-26",
+    "peak_orders": 2915,
+    "orders_first": 256,
+    "orders_last": 1235,
+    "stl_trend_change": 6241.0
+  },
+  "black_friday": {
+    "week": "2017-11-26",
+    "orders_that_week": 2915,
+    "baseline_orders": 1039,
+    "days_before": 12.24,
+    "days_after": 15.86
+  },
+  "model": {
+    "split_date": "2018-05-05",
+    "n_train": 72340,
+    "n_test": 24114,
+    "late_rate_train": 8.72,
+    "late_rate_test": 6.31,
+    "baseline_pr_auc": 0.0631,
+    "results": {
+      "Logistic regression": {
+        "accuracy": 0.3698,
+        "precision": 0.0706,
+        "recall": 0.7396,
+        "f1": 0.129,
+        "roc_auc": 0.54,
+        "pr_auc": 0.0682,
+        "brier_score": 0.0621,
+        "threshold": 0.088,
+        "cv_pr_auc": 0.1595,
+        "cm": [
+          [
+            7793,
+            14800
+          ],
+          [
+            396,
+            1125
+          ]
+        ],
+        "best_parameters": {
+          "m__C": 0.1
+        }
+      },
+      "Random forest": {
+        "accuracy": 0.3432,
+        "precision": 0.0697,
+        "recall": 0.7627,
+        "f1": 0.1278,
+        "roc_auc": 0.5473,
+        "pr_auc": 0.0692,
+        "brier_score": 0.0598,
+        "threshold": 0.0646,
+        "cv_pr_auc": 0.1843,
+        "cm": [
+          [
+            7115,
+            15478
+          ],
+          [
+            361,
+            1160
+          ]
+        ],
+        "best_parameters": {
+          "m__max_depth": 18,
+          "m__min_samples_leaf": 20
+        }
+      }
+    },
+    "best": "Random forest",
+    "top_features": [
+      [
+        "month",
+        0.2642
+      ],
+      [
+        "freight_value",
+        0.1251
+      ],
+      [
+        "log_volume",
+        0.0835
+      ],
+      [
+        "log_price",
+        0.0826
+      ],
+      [
+        "log_weight",
+        0.0798
+      ],
+      [
+        "customer_state_SP",
+        0.0607
+      ],
+      [
+        "customer_state_RJ",
+        0.0506
+      ],
+      [
+        "same_state",
+        0.0447
+      ],
+      [
+        "n_installments",
+        0.0316
+      ],
+      [
+        "customer_state_MG",
+        0.0276
+      ]
+    ]
+  }
 }

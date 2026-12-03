@@ -132,6 +132,10 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
+# Generated pipeline folders
+/out/
+/figures/
+
 # pytype static type analyzer
 .pytype/
 
