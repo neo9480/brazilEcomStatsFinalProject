@@ -1,5 +1,68 @@
 # Olist Delivery Analysis
 
+## Repository structure
+
+```
+├── data
+│   ├── brazil_code_states.csv
+│   ├── olist_customers_dataset.csv
+│   ├── olist_order_items_dataset.csv
+│   ├── olist_order_payments_dataset.csv
+│   ├── olist_order_reviews_dataset.csv
+│   ├── olist_orders_dataset.csv
+│   ├── olist_products_dataset.csv
+│   ├── olist_sellers_dataset.csv
+│   └── product_category_name_translation.csv
+├── output
+│   ├── docs
+│   │   ├── Olist_Delivery_Analysis.pptx
+│   │   ├── analysis_orders.csv
+│   │   ├── prep_log.txt
+│   │   └── results.json
+│   └── figures
+│       ├── 01_distribution.png
+│       ├── 02_eda.png
+│       ├── 03_tests.png
+│       ├── 04_regression.png
+│       ├── 05_timeseries.png
+│       └── 06_model.png
+├── src
+│   ├── 01_prepare.py
+│   ├── 02_analysis.py
+│   ├── 03_model.py
+│   ├── 04_build_ppt.py
+│   └── style.py
+├── .gitignore
+├── README.md
+├── main.py
+└── requirements.txt
+```
+
+## Setup and execution
+
+Create and activate a virtual environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Run the complete pipeline from the project root:
+
+```powershell
+python main.py
+```
+
+The stages can also be run individually:
+
+```powershell
+python src/01_prepare.py
+python src/02_analysis.py
+python src/03_model.py
+python src/04_build_ppt.py
+```
+
 ## Project information
 
 This project was completed as the **final project for the Statistics and Data Analysis course taught by Prof. Atil Ahmed**.
@@ -68,17 +131,17 @@ The project uses the Brazilian E-Commerce Public Dataset from Olist, published o
 
 The original dataset contains anonymised information about Olist marketplace orders from September 2016 through August 2018. This project uses nine related CSV tables:
 
-| File | Main purpose |
-|---|---|
-| `olist_orders_dataset.csv` | Order status and purchase, approval, carrier and delivery dates |
-| `olist_order_items_dataset.csv` | Products, sellers, prices and freight charges |
-| `olist_customers_dataset.csv` | Customer location |
-| `olist_sellers_dataset.csv` | Seller location |
-| `olist_products_dataset.csv` | Product category and dimensions |
-| `product_category_name_translation.csv` | English product-category names |
-| `olist_order_payments_dataset.csv` | Payment values and installments |
-| `olist_order_reviews_dataset.csv` | Customer reviews, retained as source data but not used in the final order table |
-| `brazil_code_states.csv` | Brazilian state reference data |
+| File                                    | Main purpose                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------------- |
+| `olist_orders_dataset.csv`              | Order status and purchase, approval, carrier and delivery dates                 |
+| `olist_order_items_dataset.csv`         | Products, sellers, prices and freight charges                                   |
+| `olist_customers_dataset.csv`           | Customer location                                                               |
+| `olist_sellers_dataset.csv`             | Seller location                                                                 |
+| `olist_products_dataset.csv`            | Product category and dimensions                                                 |
+| `product_category_name_translation.csv` | English product-category names                                                  |
+| `olist_order_payments_dataset.csv`      | Payment values and installments                                                 |
+| `olist_order_reviews_dataset.csv`       | Customer reviews, retained as source data but not used in the final order table |
+| `brazil_code_states.csv`                | Brazilian state reference data                                                  |
 
 ## Project methodology
 
@@ -230,22 +293,22 @@ The median is substantially lower than the mean, showing a long right tail. Empi
 Fastest states:
 
 | State | Mean delivery time | Late rate |
-|---|---:|---:|
-| SP | 8.8 days | 5.9% |
-| PR | 12.0 days | 5.0% |
-| MG | 12.0 days | 5.6% |
-| DF | 13.0 days | 7.1% |
-| SC | 15.0 days | 9.8% |
+| ----- | -----------------: | --------: |
+| SP    |           8.8 days |      5.9% |
+| PR    |          12.0 days |      5.0% |
+| MG    |          12.0 days |      5.6% |
+| DF    |          13.0 days |      7.1% |
+| SC    |          15.0 days |      9.8% |
 
 Slowest states:
 
 | State | Mean delivery time | Late rate |
-|---|---:|---:|
-| AL | 24.5 days | 23.9% |
-| PA | 23.8 days | 12.4% |
-| MA | 21.6 days | 19.7% |
-| SE | 21.5 days | 15.2% |
-| CE | 21.3 days | 15.3% |
+| ----- | -----------------: | --------: |
+| AL    |          24.5 days |     23.9% |
+| PA    |          23.8 days |     12.4% |
+| MA    |          21.6 days |     19.7% |
+| SE    |          21.5 days |     15.2% |
+| CE    |          21.3 days |     15.3% |
 
 SP is approximately 15.7 days faster than AL on average. Geography is therefore a major operational factor.
 
@@ -379,54 +442,6 @@ The late-delivery classifier achieves modest ranking performance. It should be u
 - Estimated delivery time may already reflect expected congestion or distance.
 - The low late-delivery rate makes the prediction task imbalanced.
 - Accuracy is not treated as the primary machine-learning metric because predicting every order as on time would be deceptively accurate.
-
-## Repository structure
-
-```text
-├── data/
-├── output/
-│   ├── docs/
-│   │   ├── Olist_Delivery_Analysis.pptx
-│   │   ├── Olist_Delivery_Analysis.pdf
-│   │   ├── analysis_orders.csv
-│   │   ├── prep_log.txt
-│   │   └── results.json
-│   └── figures/
-├── src/
-│   ├── 01_prepare.py
-│   ├── 02_analysis.py
-│   ├── 03_model.py
-│   ├── 04_build_ppt.py
-│   └── style.py
-├── main.py
-├── requirements.txt
-└── README.md
-```
-
-## Setup and execution
-
-Create and activate a virtual environment:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-Run the complete pipeline from the project root:
-
-```powershell
-python main.py
-```
-
-The stages can also be run individually:
-
-```powershell
-python src/01_prepare.py
-python src/02_analysis.py
-python src/03_model.py
-python src/04_build_ppt.py
-```
 
 ## Data source and licensing
 
