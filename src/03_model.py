@@ -255,7 +255,7 @@ fig.suptitle(
 style.finish(fig, os.path.join(FIGURES, "06_model.png"))
 
 results_path = os.path.join(DOCS, "results.json")
-# Persist the updated results for the presentation builder.
+# Persist the updated results for reporting and reuse.
 with open(results_path, "w", encoding="utf-8") as results_file:
     json.dump(R, results_file, indent=2, default=str)
 print("\nupdated", results_path)

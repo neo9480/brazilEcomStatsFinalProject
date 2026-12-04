@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIGURES = os.path.join(HERE, "output", "figures")
 DOCS = os.path.join(HERE, "output", "docs")
 os.makedirs(FIGURES, exist_ok=True)
-# Collect scalar results for later modeling and presentation stages.
+# Collect scalar results for later modeling and reporting.
 R = {}
 
 # Load the prepared order-level data and record its coverage.
@@ -567,7 +567,7 @@ fig.suptitle(
 style.finish(fig, os.path.join(FIGURES, "05_timeseries.png"))
 
 results_path = os.path.join(DOCS, "results.json")
-# Save results in JSON so the model and presentation can reuse them.
+# Save results in JSON so the model can reuse them.
 with open(results_path, "w", encoding="utf-8") as results_file:
     json.dump(R, results_file, indent=2, default=str)
 print("\nresults ->", results_path)

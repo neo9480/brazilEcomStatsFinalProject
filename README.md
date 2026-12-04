@@ -1,5 +1,13 @@
 # Olist Delivery Analysis
 
+### Collaborators
+
+- **Wangzhang WANYAN** — Data preparation, cleaning, and feature engineering
+- **Ishwar JANGID** — Descriptive statistics, probability distributions, and distribution visualizations
+- **Nirmaldas PATEL** — Exploratory data analysis and hypothesis testing
+- **Meixuan LIU** — Correlation analysis, linear regression, and time-series analysis
+- **Xioayue ZHANG** — Late-delivery modeling, model evaluation, and project reporting
+
 ## Repository structure
 
 ```
@@ -15,7 +23,6 @@
 │   └── product_category_name_translation.csv
 ├── output
 │   ├── docs
-│   │   ├── Olist_Delivery_Analysis.pptx
 │   │   ├── analysis_orders.csv
 │   │   ├── prep_log.txt
 │   │   └── results.json
@@ -30,7 +37,6 @@
 │   ├── 01_prepare.py
 │   ├── 02_analysis.py
 │   ├── 03_model.py
-│   ├── 04_build_ppt.py
 │   └── style.py
 ├── .gitignore
 ├── README.md
@@ -60,20 +66,11 @@ The stages can also be run individually:
 python src/01_prepare.py
 python src/02_analysis.py
 python src/03_model.py
-python src/04_build_ppt.py
 ```
 
 ## Project information
 
 This project was completed as the **final project for the Statistics and Data Analysis course taught by Prof. Atil Ahmed**.
-
-### Collaborators
-
-- Nirmaldas PATEL
-- Ishwar JANGID
-- Wangzhang WANYAN
-- Meixuan LIU
-- Xioayue ZHANG
 
 ## Project objective
 

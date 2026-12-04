@@ -13,7 +13,6 @@ STAGES = [
     "01_prepare.py",
     "02_analysis.py",
     "03_model.py",
-    "04_build_ppt.py",
 ]
 
 
@@ -27,7 +26,6 @@ def main() -> None:
         ROOT / "output" / "docs" / "analysis_orders.csv",
         ROOT / "output" / "docs" / "prep_log.txt",
         ROOT / "output" / "docs" / "results.json",
-        ROOT / "output" / "docs" / "Olist_Delivery_Analysis.pptx",
         *[
             ROOT / "output" / "figures" / f"0{i}_{name}.png"
             for i, name in enumerate(

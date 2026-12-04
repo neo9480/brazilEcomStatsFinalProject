@@ -4,5 +4,3 @@ scipy
 statsmodels
 scikit-learn
 matplotlib
-python-pptx
-pillow
